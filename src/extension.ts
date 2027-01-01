@@ -11,10 +11,21 @@ export function activate(context: vscode.ExtensionContext) {
   const syncConfig = () => {
     if (!activeView) return;
     const cfg = vscode.workspace.getConfiguration("kuaiKuai");
+    const configuredTheme = cfg.get<"system" | "light" | "dark">(
+      "theme",
+      "system",
+    );
+    const systemTheme =
+      vscode.window.activeColorTheme.kind === vscode.ColorThemeKind.Light ||
+      vscode.window.activeColorTheme.kind ===
+        vscode.ColorThemeKind.HighContrastLight
+        ? "light"
+        : "dark";
     activeView.webview.postMessage({
       type: "config",
       blessingText: cfg.get<string>("blessingText", DEFAULT_BLESSING),
       expiryDate: cfg.get<string>("expiryDate", DEFAULT_EXPIRY),
+      theme: configuredTheme === "system" ? systemTheme : configuredTheme,
     });
   };
 
@@ -50,6 +61,7 @@ export function activate(context: vscode.ExtensionContext) {
     vscode.workspace.onDidChangeConfiguration((e) => {
       if (e.affectsConfiguration("kuaiKuai")) syncConfig();
     }),
+    vscode.window.onDidChangeActiveColorTheme(syncConfig),
   );
 }
 
@@ -72,7 +84,10 @@ function renderHtml(webview: vscode.Webview, root: vscode.Uri): string {
   <meta http-equiv="Content-Security-Policy" content="${csp}" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
-    html, body, #stage { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--vscode-sideBar-background, #181a1f); }
+    :root { --page-bg: var(--vscode-sideBar-background, #181a1f); }
+    html, body, #stage { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--page-bg); }
+    body[data-theme="light"] { color-scheme: light; --page-bg: #f3f4f6; }
+    body[data-theme="dark"] { color-scheme: dark; --page-bg: #181a1f; }
     #stage { cursor: grab; }
     #stage:active { cursor: grabbing; }
   </style>

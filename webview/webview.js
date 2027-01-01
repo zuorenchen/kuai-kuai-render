@@ -14,6 +14,7 @@ const kuaiKuai = createKuaiKuaiScene({
 
 window.addEventListener("message", ({ data }) => {
   if (data?.type !== "config") return;
+  document.body.dataset.theme = data.theme;
   kuaiKuai.setConfig({
     blessingText: data.blessingText,
     expiryDate: data.expiryDate,

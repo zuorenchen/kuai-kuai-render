@@ -16,6 +16,39 @@ document.documentElement.lang = LABELS.lang;
 document.getElementById("blessingLabel").textContent = LABELS.blessing;
 document.getElementById("expiryLabel").textContent = LABELS.expiry;
 
+const themeToggle = document.getElementById("themeToggle");
+const systemColorScheme = window.matchMedia("(prefers-color-scheme: light)");
+const getSavedTheme = () => {
+  const savedTheme = window.localStorage.getItem("kuaiKuai.theme");
+  return savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
+};
+const savedTheme = getSavedTheme();
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.setAttribute("aria-checked", String(theme === "light"));
+  const label = isZh
+    ? theme === "light"
+      ? "淺色模式"
+      : "深色模式"
+    : theme === "light"
+      ? "Light mode"
+      : "Dark mode";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+}
+
+applyTheme(savedTheme ?? (systemColorScheme.matches ? "light" : "dark"));
+systemColorScheme.addEventListener("change", ({ matches }) => {
+  if (!getSavedTheme()) applyTheme(matches ? "light" : "dark");
+});
+themeToggle.addEventListener("click", () => {
+  const theme =
+    document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  window.localStorage.setItem("kuaiKuai.theme", theme);
+  applyTheme(theme);
+});
+
 const params = new URLSearchParams(window.location.search);
 const initialBlessing = params.get("text") ?? DEFAULT_BLESSING;
 const initialExpiry = params.get("exp") ?? DEFAULT_EXPIRY;

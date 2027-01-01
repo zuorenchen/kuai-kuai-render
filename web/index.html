@@ -17,11 +17,43 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
-        background: #181a1f;
-        color: #e5e7eb;
+        background: var(--page-bg);
+        color: var(--foreground);
         font-family:
           -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC",
           "Microsoft JhengHei", sans-serif;
+      }
+
+      :root {
+        color-scheme: dark;
+        --page-bg: #181a1f;
+        --foreground: #e5e7eb;
+        --panel-bg: rgba(24, 26, 31, 0.78);
+        --panel-border: rgba(255, 255, 255, 0.12);
+        --label-color: #9ca3af;
+        --input-bg: rgba(255, 255, 255, 0.08);
+        --input-border: rgba(255, 255, 255, 0.16);
+        --input-color: #f9fafb;
+        --license-color: rgba(156, 163, 175, 0.72);
+        --license-link: rgba(209, 213, 219, 0.82);
+        --switch-track: #4b5563;
+        --switch-thumb: #fff;
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --page-bg: #f3f4f6;
+        --foreground: #1f2937;
+        --panel-bg: rgba(255, 255, 255, 0.84);
+        --panel-border: rgba(17, 24, 39, 0.14);
+        --label-color: #4b5563;
+        --input-bg: rgba(17, 24, 39, 0.05);
+        --input-border: rgba(17, 24, 39, 0.16);
+        --input-color: #111827;
+        --license-color: rgba(55, 65, 81, 0.78);
+        --license-link: #374151;
+        --switch-track: #16a34a;
+        --switch-thumb: #fff;
       }
 
       #stage {
@@ -54,8 +86,8 @@
         align-items: center;
         padding: 10px 14px;
         border-radius: 12px;
-        background: rgba(24, 26, 31, 0.78);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--panel-bg);
+        border: 1px solid var(--panel-border);
         backdrop-filter: blur(10px);
         max-width: 100%;
         pointer-events: auto;
@@ -66,14 +98,14 @@
         align-items: center;
         gap: 6px;
         font-size: 13px;
-        color: #9ca3af;
+        color: var(--label-color);
       }
 
       .controls input {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: var(--input-bg);
+        border: 1px solid var(--input-border);
         border-radius: 6px;
-        color: #f9fafb;
+        color: var(--input-color);
         padding: 5px 8px;
         font-size: 13px;
         width: 130px;
@@ -92,8 +124,8 @@
         justify-content: flex-end;
         padding: 10px 12px;
         border-radius: 12px;
-        background: rgba(24, 26, 31, 0.78);
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: var(--panel-bg);
+        border: 1px solid var(--panel-border);
         backdrop-filter: blur(10px);
         max-width: 100%;
         pointer-events: auto;
@@ -116,6 +148,40 @@
       .badges img {
         display: block;
         height: 20px;
+      }
+
+      .theme-toggle {
+        position: relative;
+        width: 34px;
+        height: 20px;
+        flex: 0 0 auto;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: var(--switch-track);
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+      }
+
+      .theme-toggle::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--switch-thumb);
+        transition: transform 0.15s ease;
+      }
+
+      :root[data-theme="light"] .theme-toggle::after {
+        transform: translateX(14px);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid #4ade80;
+        outline-offset: 2px;
       }
 
       @media (max-width: 960px) {
@@ -201,12 +267,12 @@
         text-align: center;
         font-size: 11px;
         line-height: 1.4;
-        color: rgba(156, 163, 175, 0.72);
+        color: var(--license-color);
         pointer-events: none;
       }
 
       .license a {
-        color: rgba(209, 213, 219, 0.82);
+        color: var(--license-link);
         text-decoration: underline;
         text-underline-offset: 2px;
         pointer-events: auto;
@@ -242,6 +308,15 @@
         </label>
       </div>
       <nav class="badges" aria-label="Links">
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Light mode"
+          title="Light mode"
+        ></button>
         <a
           href="https://github.com/zuorenchen/kuai-kuai-render"
           target="_blank"
