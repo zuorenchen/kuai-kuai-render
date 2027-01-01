@@ -39,6 +39,12 @@
           "type": "string",
           "default": "20270604",
           "description": "Custom expiry date printed on the top-left back label."
+        },
+        "kuaiKuai.theme": {
+          "type": "string",
+          "enum": ["system", "light", "dark"],
+          "default": "system",
+          "description": "Color theme used by the Kuai Kuai view. System follows the active VS Code theme."
         }
       }
     }

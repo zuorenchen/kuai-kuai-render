@@ -16,9 +16,14 @@ Interactive 3D 乖乖 (Kuai Kuai) render.
 ```json
 {
   "kuaiKuai.blessingText": "乖乖",
-  "kuaiKuai.expiryDate": "20270604"
+  "kuaiKuai.expiryDate": "20270604",
+  "kuaiKuai.theme": "system"
 }
 ```
+
+The web version follows your browser's light/dark preference by default; use the
+small switch to override it. The VS Code view follows the active VS Code theme
+by default, or can be set to `"light"` or `"dark"`.
 
 ## Run / Package
 
