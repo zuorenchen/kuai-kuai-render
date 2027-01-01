@@ -42,7 +42,11 @@
         },
         "kuaiKuai.theme": {
           "type": "string",
-          "enum": ["system", "light", "dark"],
+          "enum": [
+            "system",
+            "light",
+            "dark"
+          ],
           "default": "system",
           "description": "Color theme used by the Kuai Kuai view. System follows the active VS Code theme."
         }
